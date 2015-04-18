@@ -1,9 +1,10 @@
-
 ##Repo Branches Explained
 
-PHP-RBAC has adopted the [gitflow](http://nvie.com/posts/a-successful-git-branching-model/) branching system.
+PHP-RBAC has adopted the [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) branching system.
 
-The following is a crash course/cheat-sheet/reference for the [gitflow](http://nvie.com/posts/a-successful-git-branching-model/) branching model.
+The following is a crash course/cheat-sheet/reference for the [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) branching model.
+
+Because [Vincent Driessen](http://nvie.com/about/) did such a great job introducing Gitflow in his article ([Official Gitflow proposal](http://nvie.com/posts/a-successful-git-branching-model/)), I decided to stand on the shoulder of giants and either paraphrased snippets of his article or I blatantly copied/pasted from his article where it seemed appropriate.
 
 ###Core Concepts
 
@@ -249,4 +250,4 @@ The different types of supporting branches we may use are:
 
 * **PhpRbac/Classic**:
 
-    Contains PHP-RBAC v1.0 code base
+    Contains the PHP-RBAC v1.0 code base
