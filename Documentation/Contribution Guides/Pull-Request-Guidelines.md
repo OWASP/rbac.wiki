@@ -1,7 +1,7 @@
 ##Table of Contents
 
 * [Intro](#intro)
-  * [A Word about Git](#intro)
+  * [A Word about Git](#a-word-about-git)
   * [A Word about Github](#a-word-about-github)
   * [The Gitflow Branching Model and Workflow](#the-gitflow-branching-model-and-workflow)
 * [Getting Started](#getting-started)
