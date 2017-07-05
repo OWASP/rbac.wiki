@@ -1,4 +1,4 @@
-##Table of Contents
+## Table of Contents
 
 * [Intro](#intro)
 * [Core Concepts](#core-concepts)
@@ -25,7 +25,7 @@
         * [Finishing a Hotfix Branch](#finishing-a-hotfix-branch)
 * [Historical Branches](#historical-branches)
 
-##Intro
+## Intro
 
 PHP-RBAC has adopted the [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) branching system and workflow.
 
@@ -33,9 +33,9 @@ The following is a crash course/cheat-sheet/reference for the [Gitflow](http://n
 
 Because [Vincent Driessen](http://nvie.com/about/) did such a great job introducing Gitflow in his article ([Official Gitflow proposal](http://nvie.com/posts/a-successful-git-branching-model/)), we've decided to stand on the shoulder of giants and either paraphrased snippets of his article, or we've copied/pasted from his article where it seemed appropriate.
 
-##Core Concepts
+## Core Concepts
 
-###Main Branches
+### Main Branches
 
 At the core, the development model is greatly inspired by existing models out there.
 
@@ -44,7 +44,7 @@ The central repo holds two main branches with an infinite lifetime:
 * master (cut on merge from 'release-*'), 
 * develop (cut from 'master')
     
-###Supporting Branches
+### Supporting Branches
 
 Next to the main branches 'master' and 'develop', this development model uses a variety of supporting branches to:
     
@@ -61,16 +61,16 @@ The different types of supporting branches we may use are:
 * Release branches (cut from 'develop', merge back into 'develop' and 'master')
 * Hotfix branches (may cut from 'master' or 'release-\*', merge back into 'develop' and 'master' or 'release-*')
 
-##Main Branches Explained
+## Main Branches Explained
 
-###master
+### master
 
 * The 'master' branch contains most current stable release.
 * The 'master' branch always reflects a production-ready state
 * The 'master' branch shouldn't be touched until a new release is merged from 'develop'.
 * This branch has an infinite lifetime.
     
-###develop
+### develop
 
 * The 'develop' branch is originally cut from 'master'.
 * The 'develop' branch always reflects a state with the latest delivered development changes for the next release.
@@ -80,30 +80,30 @@ The different types of supporting branches we may use are:
 * When the source code in the 'develop' branch reaches a stable point and is ready to be released, all of the changes should be merged back into master somehow and then tagged with a release number.
 * Every time changes are merged back into 'master' from 'develop', this is a new production release by definition.
 
-##Supporting Branches Explained
+## Supporting Branches Explained
 
-###Feature Branches
+### Feature Branches
     
-####Feature Branch Properties
+#### Feature Branch Properties
 
 * May branch off from: **develop**
 * Must merge back into: **develop**
 * Branch naming convention: anything except '**master**', '**develop**', '**release-\***', or '**hotfix-\***'
 
-####Feature Branch Information
+#### Feature Branch Information
 
 * Feature branches (or sometimes called topic branches) are used to develop new features for the upcoming or a distant future release.
 * When starting development of a feature, the target release in which this feature will be incorporated may well be unknown at that point.
 * The essence of a feature branch is that it exists as long as the feature is in development, but will eventually be merged back into 'develop' (to definitely add the new feature to the upcoming release) or discarded (in case of a disappointing experiment).
 * Feature branches typically exist in developer repos only, not in 'origin'.
 
-####Creating a Feature Branch
+#### Creating a Feature Branch
 
 * When starting work on a new feature, branch off from the develop branch:
 
         $ git checkout -b myfeature develop
 
-####Incorporating a finished feature on develop
+#### Incorporating a finished feature on develop
 
 * Finished features may be merged into the develop branch definitely add them to the upcoming release:
         
@@ -118,15 +118,15 @@ The different types of supporting branches we may use are:
 
 * The --no-ff flag causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward. This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature.
         
-###Release Branches
+### Release Branches
 
-####Release Branch Properties
+#### Release Branch Properties
     
 * May branch off from: **develop**
 * Must merge back into: **develop** and **master**
 * Branch naming convention: **release-\***
     
-####Release Branch Information
+#### Release Branch Information
     
 * Release branches support preparation of a new production release.
 * They allow for last-minute dotting of i’s and crossing t’s.
@@ -137,7 +137,7 @@ The different types of supporting branches we may use are:
 * All features targeted at future releases may not (be merged in to 'develop') — they must wait until after the release branch is branched off.
 * It is exactly at the start of a release branch that the upcoming release gets assigned a version number—not any earlier. Up until that moment, the develop branch reflected changes for the “next release”, but it is unclear whether that “next release” will eventually become 0.3 or 1.0, until the release branch is started. That decision is made on the start of the release branch and is carried out by the project’s rules on version number bumping.
     
-####Creating a Release Branch
+#### Creating a Release Branch
 
 * Release branches are created from the 'develop' branch.
         
@@ -163,7 +163,7 @@ The different types of supporting branches we may use are:
 
     They must be merged into 'develop', and therefore, wait for the next big release. 
                
-####Finishing a Release Branch
+#### Finishing a Release Branch
     
 * When the state of the release branch is ready to become a real release, some actions need to be carried out.
   * First, the release branch is merged into master (since every commit on master is a new release by definition, remember).
@@ -194,22 +194,22 @@ The different types of supporting branches we may use are:
         $ git branch -d release-1.2
         Deleted branch release-1.2 (was ff452fe).
     
-###Hotfix Branches
+### Hotfix Branches
 
-####Hotfix Branch Properties
+#### Hotfix Branch Properties
     
 * May branch off from: **master**
 * Must merge back into: **develop** and **master**
 * Branch naming convention: **hotfix-\***
     
-####Hotfix Branch Information
+#### Hotfix Branch Information
     
 * Hotfix branches are very much like release branches in that they are also meant to prepare for a new production release, albeit unplanned.
 * They arise from the necessity to act immediately upon an undesired state of a live production version.
 * When a critical bug in a production version must be resolved immediately, a hotfix branch may be branched off from the corresponding tag on the 'master' branch that marks the production version.
 * The essence is that work of team members (on the 'develop' branch) can continue, while another person is preparing a quick production fix.
     
-####Creating a Hotfix Branch
+#### Creating a Hotfix Branch
     
 * Hotfix branches are created from the master branch.
 * For example, say version 1.2 is the current production release running live and causing troubles due to a severe bug. But changes on develop are yet unstable.
@@ -230,7 +230,7 @@ The different types of supporting branches we may use are:
         [hotfix-1.2.1 abbe5d6] Fixed severe production problem
         5 files changed, 32 insertions(+), 17 deletions(-)
     
-####Finishing a Hotfix Branch
+#### Finishing a Hotfix Branch
     
 * When finished, the bugfix needs to be merged back into 'master', but also needs to be merged back into 'develop', in order to safeguard that the bugfix is included in the next release as well.
 
@@ -266,8 +266,8 @@ The different types of supporting branches we may use are:
         $ git branch -d hotfix-1.2.1
         Deleted branch hotfix-1.2.1 (was abbe5d6).
     
-##Historical Branches
+## Historical Branches
 
-###The PhpRbac/Classic Branch
+### The PhpRbac/Classic Branch
 
 * Contains the PHP-RBAC v1.0 code base
