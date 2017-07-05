@@ -1,4 +1,4 @@
-##Table of Contents
+## Table of Contents
 
 * [Intro](#intro)
   * [A Word about Git](#a-word-about-git)
@@ -9,19 +9,19 @@
   * [Typical Workflow While Working On Issues](#typical-workflow-while-working-on-issues)
 * [On To Gitflow](#on-to-gitflow)
 
-##Intro
+## Intro
 
 If you have landed on this page then most likely you would like to contribute to PHP-RBAC, and the entire community thanks you!!!
 
 The following guide will explain the easiest way (hopefully) to get your environment ready to start creating the wunder code that will help make PHP-RBAC even better than it is today!
 
-###A Word about Git
+### A Word about Git
 
 When we mention 'Git' we are talking about the [DVCS (Distributed Version Control System)](http://en.wikipedia.org/wiki/Distributed_revision_control) that goes by the name of [Git](http://git-scm.com/).
 
 We will mention 'git' commands, but due to the many Git clients that exist we will not focus on any one specific Git client. To learn more about Git please refer to the [Official Git Documentation](http://git-scm.com/documentation). 
 
-###A Word about Github
+### A Word about Github
 
 Github is a website where Software/Library Project can be hosted. Github has many features that ease collaboration between co-developers of a project.
 
@@ -37,7 +37,7 @@ Even though we use Git to manage code changes and facilitate collaboration, Git 
 
 To learn more about GitHub, take a look at the [Official Github Documentation](https://help.github.com/).
 
-###The Gitflow Branching Model and Workflow
+### The Gitflow Branching Model and Workflow
 
 Please know we have adopted Vincent Driessen's [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) Git Branching Model and Workflow. Check out Vincent Driessen' s article "[A successful Git branching model](http://nvie.com/posts/a-successful-git-branching-model)" to learn more about it.
 
@@ -47,9 +47,9 @@ When a development team, or a project itself, has clearly defined procedures tha
 
 This is why **we politely ask that all co-developers follow these guidelines** :-)
 
-##Getting Started
+## Getting Started
 
-###Setting up your Development Environment
+### Setting up your Development Environment
 
 Follow these steps to "git" started with your development environment.
 
@@ -60,7 +60,7 @@ Follow these steps to "git" started with your development environment.
 4. Clone the repo you forked onto your local computer: [Cloning a repository](https://help.github.com/articles/cloning-a-repository/)
 5. Brush up on Git branching: [Git Branching - Branches in a Nutshell](http://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
 
-###Typical Workflow While Working On Issues
+### Typical Workflow While Working On Issues
 
 * See '[Gitflow](http://nvie.com/posts/a-successful-git-branching-model/)' for the official article, and be sure to check out our [Gitflow-Cheat-Sheet](https://github.com/OWASP/rbac/wiki/Gitflow-Cheat-Sheet).
 * Use the 'develop' branch to create a new 'topic_branch'.
