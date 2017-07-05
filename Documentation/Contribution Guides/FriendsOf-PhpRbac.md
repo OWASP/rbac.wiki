@@ -1,4 +1,4 @@
-##3rd Party Contributions
+## 3rd Party Contributions
 
 We will be adding more information regarding "3rd Party Contributions", but here's a quick breakdown:
 
